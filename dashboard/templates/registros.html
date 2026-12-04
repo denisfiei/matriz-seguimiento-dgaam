@@ -1,0 +1,205 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Registros documentales | DGAAM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registros.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">M</div>
+            <div><strong>MINEM</strong><span>DGAAM</span></div>
+        </div>
+        <div class="nav-label">PLATAFORMA</div>
+        <nav>
+            <a class="nav-link" href="/"><span>▦</span> Panel general</a>
+            <a class="nav-link active" href="/registros"><span>▤</span> Registros documentales</a>
+            <a class="nav-link" href="/indicadores"><span>▥</span> Indicadores</a>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="status-dot"></span> Base de datos local
+            <small>Plataforma DGAAM</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">MINISTERIO DE ENERGÍA Y MINAS</div>
+                <div class="page-title">Gestión documental</div>
+            </div>
+            <div class="top-right">
+                <span class="live"><i></i> Sistema operativo</span>
+                <div class="user-avatar">DG</div>
+            </div>
+        </header>
+
+        <section class="content records-content">
+            <div class="welcome">
+                <div>
+                    <div class="eyebrow">DIRECCIÓN GENERAL DE ASUNTOS AMBIENTALES MINEROS</div>
+                    <h1>Registros documentales</h1>
+                    <p>Consulta de actos administrativos y solicitudes registradas en la plataforma.</p>
+                </div>
+                <a class="primary-button" href="/">← Volver al panel</a>
+            </div>
+
+            <section class="panel records-panel">
+                <div class="records-toolbar">
+                    <div>
+                        <h3>Base documental</h3>
+                        <p id="resultadoTexto">Cargando registros...</p>
+                    </div>
+                    <div class="document-search-row">
+                        <label class="document-search-control">
+                            <span>Número de solicitud</span>
+                            <input id="buscarSolicitud" type="search" placeholder="N. de solicitud o VUF">
+                        </label>
+                        <label class="document-search-control">
+                            <span>Buscar documento</span>
+                            <input id="buscarDocumento" type="search" placeholder="N. documento, RD o informe">
+                        </label>
+                        <label class="document-search-control">
+                            <span>Expediente</span>
+                            <input id="buscarExpediente" type="search" placeholder="N. de expediente">
+                        </label>
+                        <label class="document-search-control">
+                            <span>Administrado</span>
+                            <input id="buscarAdministrado" type="search" placeholder="Nombre o razón social">
+                        </label>
+                        <label class="document-search-control">
+                            <span>RUC</span>
+                            <input id="buscarRuc" type="search" placeholder="Número de RUC">
+                        </label>
+                    </div>
+                    <button type="button" id="exportarExcel" class="export-button">
+                        Exportar a Excel
+                    </button>
+                </div>
+
+                <section class="filters-area">
+                    <div class="filters-heading">
+                        <div>
+                            <h3>Filtros de consulta</h3>
+                            <p>Delimita los registros por ubicación, documento y periodo.</p>
+                        </div>
+                        <button type="button" id="limpiarFiltros" class="clear-filters">
+                            Limpiar filtros
+                        </button>
+                    </div>
+
+                    <div class="filters-grid">
+                        <label class="filter-control">
+                            <span>Departamento</span>
+                            <select id="filtroDepartamento">
+                                <option value="">Todos</option>
+                            </select>
+                        </label>
+                        <label class="filter-control">
+                            <span>Provincia</span>
+                            <select id="filtroProvincia" disabled>
+                                <option value="">Todas</option>
+                            </select>
+                        </label>
+                        <label class="filter-control">
+                            <span>Distrito</span>
+                            <select id="filtroDistrito" disabled>
+                                <option value="">Todos</option>
+                            </select>
+                        </label>
+                        <label class="filter-control">
+                            <span>Tipo de documento</span>
+                            <select id="filtroTipo">
+                                <option value="">Todos</option>
+                            </select>
+                        </label>
+                        <label class="filter-control">
+                            <span>Decisión administrativa</span>
+                            <select id="filtroDecision">
+                                <option value="">Todas</option>
+                            </select>
+                        </label>
+                    </div>
+
+                    <div class="date-filter">
+                        <div class="date-filter-title">Periodo de consulta</div>
+                        <div class="filters-grid date-grid">
+                            <label class="filter-control">
+                                <span>Fecha que se consultará</span>
+                                <select id="fechaCampo">
+                                    <option value="fecha_emision">Fecha de emisión</option>
+                                    <option value="fecha_ingreso">Fecha de ingreso</option>
+                                    <option value="fecha_informe" disabled>Fecha del informe (sin datos)</option>
+                                </select>
+                            </label>
+                            <label class="filter-control">
+                                <span>Tipo de periodo</span>
+                                <select id="periodoFecha">
+                                    <option value="">Sin filtro de fecha</option>
+                                    <option value="anio">Año completo</option>
+                                    <option value="mes">Mes específico</option>
+                                    <option value="rango">Rango de fechas</option>
+                                </select>
+                            </label>
+                            <label class="filter-control" id="grupoAnio" hidden>
+                                <span>Año</span>
+                                <input id="fechaAnio" type="number" min="1900" max="2200" placeholder="Ej. 2026">
+                            </label>
+                            <label class="filter-control" id="grupoMes" hidden>
+                                <span>Mes</span>
+                                <select id="fechaMes">
+                                    <option value="">Seleccionar mes</option>
+                                    <option value="1">Enero</option>
+                                    <option value="2">Febrero</option>
+                                    <option value="3">Marzo</option>
+                                    <option value="4">Abril</option>
+                                    <option value="5">Mayo</option>
+                                    <option value="6">Junio</option>
+                                    <option value="7">Julio</option>
+                                    <option value="8">Agosto</option>
+                                    <option value="9">Septiembre</option>
+                                    <option value="10">Octubre</option>
+                                    <option value="11">Noviembre</option>
+                                    <option value="12">Diciembre</option>
+                                </select>
+                            </label>
+                            <label class="filter-control" id="grupoDesde" hidden>
+                                <span>Desde</span>
+                                <input id="fechaDesde" type="date">
+                            </label>
+                            <label class="filter-control" id="grupoHasta" hidden>
+                                <span>Hasta</span>
+                                <input id="fechaHasta" type="date">
+                            </label>
+                        </div>
+                    </div>
+                </section>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead><tr id="encabezados"></tr></thead>
+                        <tbody id="filas">
+                            <tr><td class="empty" colspan="18">Cargando información...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="table-footer">
+                    <span id="paginaTexto">Página 1</span>
+                    <div class="pagination">
+                        <button id="anterior" disabled>Anterior</button>
+                        <button id="siguiente">Siguiente</button>
+                    </div>
+                </div>
+            </section>
+            <footer>MINEM · DGAAM · Plataforma de Gestión Documental</footer>
+        </section>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='js/registros.js') }}"></script>
+</body>
+</html>

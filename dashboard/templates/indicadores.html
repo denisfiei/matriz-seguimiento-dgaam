@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Indicadores | Matriz DGAAM</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/app.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/indicadores.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/registros.css') }}">
+</head>
+<body>
+<div class="layout">
+    <aside class="sidebar">
+        <div class="brand">
+            <div class="brand-mark">M</div>
+            <div><strong>MINEM</strong><span>DGAAM</span></div>
+        </div>
+        <div class="nav-label">PLATAFORMA</div>
+        <nav>
+            <a class="nav-link" href="/"><span>▦</span> Panel general</a>
+            <a class="nav-link" href="/registros"><span>▤</span> Registros documentales</a>
+            <a class="nav-link active" href="/indicadores"><span>▥</span> Indicadores</a>
+        </nav>
+        <div class="sidebar-footer">
+            <span class="status-dot"></span>
+            Base de datos local
+            <small>Plataforma DGAAM</small>
+        </div>
+    </aside>
+
+    <main class="main">
+        <header class="topbar">
+            <div>
+                <div class="eyebrow">MINISTERIO DE ENERGÍA Y MINAS</div>
+                <div class="page-title">Gestión documental</div>
+            </div>
+            <a class="back-link" href="/registros">Consultar registros</a>
+        </header>
+
+        <section class="indicators-content">
+            <div class="indicators-heading">
+                <div>
+                    <div class="eyebrow">DIRECCIÓN GENERAL DE ASUNTOS AMBIENTALES MINEROS</div>
+                    <h1>Indicadores documentales</h1>
+                    <p>Caracterización y distribución de los registros de la matriz DGAAM.</p>
+                </div>
+
+            </div>
+
+            
+<section class="filters-area dashboard-filters">
+    <div class="filters-heading">
+        <div>
+            <h3>Filtros de consulta</h3>
+            <p>Delimita la información por ubicación, documento y periodo.</p>
+        </div>
+        <button type="button" id="limpiarFiltros" class="clear-filters">
+            Limpiar filtros
+        </button>
+    </div>
+    <div class="filters-grid">
+        <label class="filter-control">
+            <span>Departamento</span>
+            <select id="filtroDepartamento"><option value="">Todos</option></select>
+        </label>
+        <label class="filter-control">
+            <span>Provincia</span>
+            <select id="filtroProvincia" disabled><option value="">Todas</option></select>
+        </label>
+        <label class="filter-control">
+            <span>Distrito</span>
+            <select id="filtroDistrito" disabled><option value="">Todos</option></select>
+        </label>
+        <label class="filter-control">
+            <span>Tipo de documento</span>
+            <select id="filtroTipo"><option value="">Todos</option></select>
+        </label>
+        <label class="filter-control">
+            <span>Decisión administrativa</span>
+            <select id="filtroDecision"><option value="">Todas</option></select>
+        </label>
+    </div>
+    <div class="date-filter">
+        <div class="date-filter-title">Periodo de consulta</div>
+        <div class="filters-grid date-grid">
+            <label class="filter-control">
+                <span>Fecha que se consultará</span>
+                <select id="fechaCampo">
+                    <option value="fecha_emision">Fecha de emisión</option>
+                    <option value="fecha_ingreso">Fecha de ingreso</option>
+                    <option value="fecha_informe" disabled>Fecha del informe (sin datos)</option>
+                </select>
+            </label>
+            <label class="filter-control">
+                <span>Tipo de periodo</span>
+                <select id="periodoFecha">
+                    <option value="">Sin filtro de fecha</option>
+                    <option value="anio">Año completo</option>
+                    <option value="mes">Mes específico</option>
+                    <option value="rango">Rango de fechas</option>
+                </select>
+            </label>
+            <label class="filter-control" id="grupoAnio" hidden>
+                <span>Año</span>
+                <input id="fechaAnio" type="number" min="1900" max="2200" placeholder="Ej. 2026">
+            </label>
+            <label class="filter-control" id="grupoMes" hidden>
+                <span>Mes</span>
+                <select id="fechaMes">
+                    <option value="">Seleccionar mes</option>
+                    <option value="1">Enero</option><option value="2">Febrero</option>
+                    <option value="3">Marzo</option><option value="4">Abril</option>
+                    <option value="5">Mayo</option><option value="6">Junio</option>
+                    <option value="7">Julio</option><option value="8">Agosto</option>
+                    <option value="9">Septiembre</option><option value="10">Octubre</option>
+                    <option value="11">Noviembre</option><option value="12">Diciembre</option>
+                </select>
+            </label>
+            <label class="filter-control" id="grupoDesde" hidden>
+                <span>Desde</span><input id="fechaDesde" type="date">
+            </label>
+            <label class="filter-control" id="grupoHasta" hidden>
+                <span>Hasta</span><input id="fechaHasta" type="date">
+            </label>
+        </div>
+    </div>
+</section>
+
+            <div id="estadoCarga" class="loading-indicators">Cargando indicadores...</div>
+
+            <div id="contenidoIndicadores" hidden>
+                <div class="coverage-grid">
+                    <article class="coverage-card">
+                        <span>Total de registros</span>
+                        <strong id="totalRegistros">—</strong>
+                        <small>En la matriz documental</small>
+                    </article>
+                    <article class="coverage-card">
+                        <span>Registros con fecha</span>
+                        <strong id="fechasConDato">—</strong>
+                        <small id="porcentajeFechas">—</small>
+                    </article>
+                    <article class="coverage-card">
+                        <span>Registros sin fecha</span>
+                        <strong id="fechasSinDato">—</strong>
+                        <small id="campoConsultado">—</small>
+                    </article>
+                    <article class="coverage-card">
+                        <span>Periodo disponible</span>
+                        <strong id="periodoDisponible">—</strong>
+                        <small>Según la fecha seleccionada</small>
+                    </article>
+                </div>
+
+                <div class="charts-grid">
+                    <article class="chart-panel">
+                        <h2>Documentos por tipo</h2>
+                        <div id="graficoTipos" class="chart-area"></div>
+                    </article>
+                    <article class="chart-panel">
+                        <h2>Evolución mensual</h2>
+                        <div id="graficoEvolucion" class="chart-area"></div>
+                    </article>
+                    <article class="chart-panel">
+                        <h2>Decisión administrativa</h2>
+                        <div id="graficoDecisiones" class="chart-area"></div>
+                    </article>
+                    <article class="chart-panel">
+                        <h2>Distribución por departamento</h2>
+                        <div id="graficoDepartamentos" class="chart-area"></div>
+                    </article>
+                </div>
+                <p class="data-note">
+                    Los gráficos se calculan sobre los registros disponibles.
+                    Los valores originales de las decisiones administrativas se conservan.
+                    La evolución mensual considera únicamente registros con fecha válida.
+                </p>
+            </div>
+            <footer>MINEM · DGAAM · Plataforma de Gestión Documental</footer>
+        </section>
+    </main>
+</div>
+<script src="{{ url_for('static', filename='js/plotly.min.js') }}"></script>
+<script src="{{ url_for('static', filename='js/indicadores.js') }}"></script>
+</body>
+</html>

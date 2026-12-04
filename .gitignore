@@ -1,0 +1,101 @@
+﻿# Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Entornos y secretos
+.env
+.env.*
+!.env.example
+!.env.template
+!.env.sample
+secrets/
+token.json
+credentials.json
+*token*.dpapi
+
+# Bases de datos reales y respaldos
+*.db
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+database/backups_sheets/
+
+# Datos operativos y auditorías
+datos/
+auditorias/
+respaldos/
+logs/
+temporal_migracion_actualizada/
+
+# Archivos de trabajo
+*.xlsx
+*.xls
+*.xlsm
+*.csv
+*.pdf
+~$*
+*.bak
+*.log
+*.tmp
+
+# Documentos e informes internos
+INFORME TÉCNICO.docx
+INFORME TÉCNICO*.docx
+respuestas.txt
+
+# Paquetes de respaldo o migraciones antiguas
+scripts_migracion_actual.zip
+scripts_migracion_actualizados.zip
+
+# Configuración local
+.vscode/
+.idea/
+
+# Versiones antiguas y copias temporales del código
+app_antes_*.py
+*.py.*.bak
+
+# Configuración local: contiene secretos, tokens y usuarios
+config/
+
+# Ejecutables locales y herramientas descargables
+tools/*.exe
+
+# Versiones históricas del dashboard
+dashboard/**/*_antes_*
+
+# Versiones históricas y respaldos de scripts
+scripts/**/*_antes_*
+scripts/**/*respaldo*
+scripts/respaldo_*/
+scripts/*.bak*
+scripts/*.bak_*
+
+# Archivos temporales de respaldo
+*.bak
+*.tmp
+
+# Documentación interna y archivos de trabajo
+LEEME_actualizacion_migracion.txt
+integracion_reinfo_revision.txt
+INFORME TÉCNICO.docx
+respuestas.txt
+
+# Instalador antiguo con correos y rutas personales
+instalar_autenticacion_matriz.ps1
+
+# Versiones anteriores de la aplicación
+app_antes_*.py
+dashboard/**/*_antes_*
+scripts/**/*_antes_*
+scripts/**/*respaldo*
+scripts/respaldo_*/
+
+# Archivos de respaldo
+*.bak
+*.bak_*
